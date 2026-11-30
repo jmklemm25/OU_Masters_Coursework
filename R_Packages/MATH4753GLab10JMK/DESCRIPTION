@@ -1,0 +1,28 @@
+Package: MATH4753GLab10JMK
+Type: Package
+Title: Tools to Compute and Exlpore Point and Interval Estimation
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package was completed in accordance with MATH-4753G Lab 10. 
+  The functions and app included in this package explore the computation of point and interval estimates using a variety of techniques.
+  Those explored in this package are Maximum Likelihood Estimation through Grid Approximation and Newton-Raphson methods, and the technique of Bootstrap.
+  The included app is explicity for the Bootstrap technique and borrows from the included DDT data set.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.0.0
+Depends: 
+    R (>= 3.5)
+Imports: 
+    bslib,
+    dplyr,
+    shiny

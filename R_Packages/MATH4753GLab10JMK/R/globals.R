@@ -1,0 +1,6 @@
+utils::globalVariables("L")
+utils::globalVariables("SPECIES")
+utils::globalVariables("ddt")
+utils::globalVariables("p")
+utils::globalVariables("sigma")
+utils::globalVariables("theta")

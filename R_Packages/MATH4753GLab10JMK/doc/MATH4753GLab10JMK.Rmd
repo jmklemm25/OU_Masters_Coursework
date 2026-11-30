@@ -1,0 +1,163 @@
+---
+title: "MATH4753GLab10JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GLab10JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GLab10JMK)
+```
+
+# Lab 10 Description
+
+This lab had us explore methods and techniques to compute point and interval estimates. The methods and techniques explored here are the methods of Maximum Likelihood, Newton-Raphson Approximation and Bootstrap. We were given a set of functions and tasked with modifying them or using them to solve various problems. We were also given an app that utilizes the bootstrap method and are tasked with improving its efficiency.
+
+The Maximum Likelihood method involves maximizing the likelihood function $L(\theta)$ by finding where the log-likelihood function is maximized by setting its derivative equal to zero ($\ell'(\theta)=0$) and solving for the parameter of interest. This method is versatile and can be used to compute point and interval estimates in many different situations as we'll see in the examples provided later.
+
+The Newton-Raphson Approximation method is an algorithm that involves finding the roots of a function in an iterative process. The general formula for this method is:
+
+$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$
+
+Essentially the algorithm iteratively computes the root approximation from an $x_0$ and converges to the root estimate which becomes the point estimate of the parameter of interest. This method can also be applied in the context of Maximum Likelihood where $\ell(\theta)$ is the log-likelihood function to give:
+
+$$\theta_{n+1} = \theta_n - \frac{\ell'(\theta_n)}{\ell''(\theta_n)}$$
+
+This then provides us with the Maximum Likelihood Estimate through the Newton-Raphson algorithm.
+
+The Bootstrap method utilizes re-sampling to compute point and interval estimates. Essentially what is happening is that a representative sample is taken from the population of interest. This sample is then computed into a parameter of interest and re-sampled (with replacement) and the parameter re-computed many times. The result is a distribution of computed parameters that is used to construct point and interval estimates and ultimately draw inferences on the population.
+
+Below are examples of all functions and the app included in this package.
+
+# `mymaxlik` Example
+
+This function will find point and interval estimates using the method of Maximum Likelihood through Grid Approximation. The example here examines using the binomial distribution to explore the estimated probability for individual trial success given the sample supplied.
+
+```{r, fig.width=7, fig.height=5}
+# Run Example
+results <- mymaxlik(lfun = function(x,param) 
+                    base::log(stats::dbinom(x,prob = param,size = 20)), 
+                    x = base::c(9,10,11), 
+                    param = base::seq(0, 1, by = 0.001), 
+                    ylab = base::expression(log(L(p))), 
+                    xlab = base::expression(p)
+                    )
+
+# Show Results
+results
+```
+
+# `mymaxlikg` Example
+
+This function is an extension of `mymaxlik` shown above and is a more general use case. The example shows a similar examination using the binomial distribution to explore the estimated probability for individual trial success given the sample supplied.
+
+```{r, fig.width=7, fig.height=5}
+# Run Example
+results <- mymaxlikg(lfun = function(theta){
+                            base::log(stats::dbinom(4,prob=theta,size=10))  + 
+                            base::log(stats::dbinom(12,prob=theta,size=20)) +
+                            base::log(stats::dbinom(7,prob=theta,size=30))},
+                     theta = base::seq(0, 1, by = 0.0001)
+                     )
+
+# Show Results
+results
+```
+
+# `mymld` Example
+
+This is an improved version of `mymaxlik` that incorporates a delta argument to improve the accuracy of point and interval estimation. The example here examines the average estimated decay of a radioactive particle.
+
+```{r, fig.width=7, fig.height=5}
+# Run Example
+results <- mymld(lfun = function(x,param) base::log(stats::dpois(x,lambda=param)),
+                 x = base::c(5,5,6,7), 
+                 param = base::seq(0, 20, by = 0.001)
+                 )
+
+# Show Results
+results
+```
+
+# `mymlnorm` Example
+
+This function is similar to the `mymaxlik` but is a use case for samples coming from normal distributions or approximately so. The example here shows the point estimation of $\hat{\mu}$ and $\hat{\sigma}$.
+
+```{r, fig.width=7, fig.height=5}
+# Run Example
+results <- mymlnorm(x = base::c(5,7,7,8,10),
+                    mu = base::seq(5, 10, by = 0.01),
+                    sig = base::seq(0.5, 4, by = 0.01)
+                    )
+
+# Show Results
+results
+```
+
+# `mynewt` Example
+
+This function utilizes the Newton-Raphson Approximation method and is its general case for root finding of a supplied function. The example here shows how this method works on a general polynomial function.
+
+```{r, fig.width=7, fig.height=5}
+# Run Example
+results <- mynewt(x0 = 50, 
+                  f = \(x) x**2 - 5*x + 6)
+
+# Show Results
+results
+```
+
+# `myNRML` Example
+
+This function utilizes the Newton-Raphson Approximation method and is its Maximum Likelihood applied case for root finding of a log-likelihood function. The example here shows how this method works on situation similar to that from the `mymld` example.
+
+```{r, fig.width=7, fig.height=5}
+# Run Example
+myNRML(x0 = 0.1,
+       delta = 0.000001,
+       llik = function(x) base::log(stats::dpois(3, lambda = x) * stats::dpois(4, lambda = x)),
+       xrange = base::c(0.1, 10),
+       parameter = base::expression(lambda))
+```
+
+# `myboot` Example
+
+This function utilizes the Bootstrap method and the included DDT data set to show how point and interval estimates are computed by Bootstrap.
+
+```{r, fig.width=7, fig.height=5}
+# Run Example
+myboot(iter = 10000,
+       x = MATH4753GLab10JMK::ddt$WEIGHT[MATH4753GLab10JMK::ddt$SPECIES == "LMBASS"],
+       fun = "mean",
+       alpha = 0.05)
+```
+
+# `myboot_app` Example
+
+This app is an extension of the `myboot` function. It is structured differently and has been modified from its original supplied form. The changes made were to separate the re-sampling and statistic computation so that re-sampling only occurs once rather than every time the desired parameter is changed (`myboot` function originally supplied was removed and reconstructed in a reactive context). However, when changing the number of iterations the re-sampling will be re-done. Additionally the UI was reworked to provide a better appearance using `bslib` and a vertical line and text overlay of the parameter estimate was added to the plot.
+
+```{r}
+# Run Example
+# myboot_app()
+```
+
+Below is an image of the running app:
+
+![](images/Screenshot_2026-07-24_13-59-44.png){width="7in"}
+
+# globals.R
+
+This file is included to clear `devtools::check()` notes concerning global variables that are not defined.
+
+# ddt.R
+
+This file holds all necessary information to describe the included example data set DDT.
