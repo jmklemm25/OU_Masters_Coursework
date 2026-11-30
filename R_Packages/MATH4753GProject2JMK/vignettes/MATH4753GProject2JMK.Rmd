@@ -1,0 +1,120 @@
+---
+title: "MATH4753GProject2JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GProject2JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GProject2JMK)
+```
+
+# Project 2 Description
+
+This project was broken up into two parts by theme: **Linear Regression Diagnostics** and **Piecewise Regression**.
+
+## Linear Regression Diagnostics
+
+This portion of the project had us consider the question "*Can Dowsers detect water?"* and we utilize linear regression to answer it. We define the model, plot the data with the regression line and define the equation of the regression line. We then assess the model assumptions and find that we have issues with linearity and homoscedasticity, but not with normality. From here we make a generalized function to provide us diagnostic plots to assess those assumptions, as well as provide us with the parameter estimates and their $100(1-\alpha)\%$ confidence intervals from our linear model. We use this function called `myciplot` with the DOWSING data and answer the question from the start using $3$ test methods:
+
+1.  CI and the null value
+2.  P-value and $\alpha = 0.05$
+3.  RAR and $T_{Calc}$
+
+Using all $3$ methods what we find is that with each we fail to reject the null hypothesis $H_0:\beta_1 = 0$. We find that the null value is within our $95\%$ confidence interval for $\beta_1$, the p-value for $\beta_1$ is greater than $\alpha = 0.05$ and $T_{Calc}$ for $\beta_1$ is not within either rejection region. Therefore we conclude that there is no evidence to support that Dowsers can in fact detect water.
+
+## Piecewise Regression
+
+This part of the project had us explore and learn about piecewise regression using the SPRUCE data. The main idea is instead of having a single regression line we can break the regression line up into segments attached at change points to improve the model fit. We are tasked with only using one change point and are required to create a function to find the $R^2$ value at a specific change point value which we denote as $x_k$. With that function we then use it to find an optimal $x_k$ that maximizes $R^2$ for a piecewise regression model and also to make a plot of $R^2$ vs $x_k$ to help visualize where the maxima would occur. With all of this we then make a Shiny app that allows us to interactively explore this type of regression more.
+
+# `myciplot` Example
+
+This function is meant to help with assessment of linear models by providing two diagnostic plots and a collection of parameter estimates and their confidence intervals. This example uses the DOWSING data:
+
+```{r, fig.width=7, fig.height=5}
+# Define model
+mod <- lm(PIPE~GUESS, data = dowsing)
+
+# Get assessment results
+results <- myciplot(lm_mod = mod, alpha = 0.05, f = 0.6)
+
+# Show results
+results
+```
+
+# `pcwf` Example
+
+This is helper function for `mypiece_oneknot()` that allows for `curve()` to draw the regression line on a plot, but can be used to get $\hat{y}$ if desired. The below example uses the SPRUCE data:
+
+```{r}
+# Define variables
+x <- spruce$BHDiameter
+y <- spruce$Height
+x_k <- 17
+
+# Fit piecewise model
+pcw <- lm(y ~ x + I((x-x_k)*(x>x_k)))
+
+# Get coefficients
+coeffs <- coef(pcw)
+
+# Get yhat
+pcwf(x = x[15], coeff = coeffs, xk = x_k)
+
+```
+
+# `myknot` Example
+
+This is also a helper function for `mypiece_oneknot()` which allows for the finding of the optimal $x_k$ that maximizes $R^2$ for the piecewise regression model. It can also be used to test $x_k$ values and get $R^2$ values back. The below example uses the SPRUCE data:
+
+```{r}
+# On its own
+myknot(x_k = 10, x = spruce$BHDiameter, y = spruce$Height)
+
+# Get optimal x_k
+optimise(myknot, interval = c(10,20), x = spruce$BHDiameter, y = spruce$Height, maximum = TRUE)
+```
+
+# `mypiece_oneknot` Example
+
+This function is a combination of the helper functions and is used to explore and assess a piecewise regression model. The output shows the regression plot with the optimal change point and then the $R^2$ vs $x_k$ to aid in the visualization of how the maxima was found. The output also returns the optimal $x_k$ and its associated model $R^2$ value. The below example uses the SPRUCE data:
+
+```{r, fig.width=7, fig.height=5}
+# Test function
+results <- mypiece_oneknot(x = spruce$BHDiameter, y = spruce$Height, interval = c(10,20))
+
+# Show results
+results
+```
+
+# `pcwr_app` Example
+
+This is the Shiny app extension of `mypiece_oneknot` which allows for the interactive exploration of the piecewise regression model using the SPRUCE data. The app supports click interactivity where when you click the regression plot you can change $x_k$.
+
+```{r}
+# Run app
+# pcwr_app()
+```
+
+![](images/Screenshot_2026-08-14_16-36-39.png){width="7in"}
+
+# spruce.R
+
+This file contains the information for the SPRUCE data set.
+
+# dowsing.R
+
+This file contains the information for the DOWSING data set.
+
+# globals.R
+
+This file is include to clear notes from `devtools::check()` about undefined global variables.

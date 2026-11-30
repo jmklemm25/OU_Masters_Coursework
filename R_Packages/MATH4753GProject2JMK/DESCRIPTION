@@ -1,0 +1,26 @@
+Package: MATH4753GProject2JMK
+Type: Package
+Title: Exploration of Linear Regression and Piecewise Regression Techniques
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package was made in accordance with MATH-4753G Project 2 and is a collection of functions and a Shiny app to explore Linear Regression and Piecewise Regression.
+  Two functions are specific to Piecewise Regression as helper functions. Piecewise Regression is done with only one change point and the function for Linear Regression is to be used to interpret a model in terms of its utility and limitations. 
+  Addtionally, this package includes two example data sets which are SPRUCE and DOWSING.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Depends: 
+    R (>= 3.5)
+Config/roxygen2/version: 8.0.0
+Imports: 
+    bslib,
+    shiny

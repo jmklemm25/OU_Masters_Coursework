@@ -1,0 +1,5 @@
+utils::globalVariables("spruce")
+utils::globalVariables("x")
+utils::globalVariables("R")
+utils::globalVariables("k")
+utils::globalVariables("bold")
