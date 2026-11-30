@@ -1,0 +1,5 @@
+utils::globalVariables("x")
+utils::globalVariables("SPECIES")
+utils::globalVariables("ddt")
+utils::globalVariables("CI")
+utils::globalVariables("RIVER")

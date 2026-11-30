@@ -1,0 +1,33 @@
+Package: MATH4753GJMKLab11
+Type: Package
+Title: Tools to Construct and Explore Highest Density Intervals
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package was made in accordance with MATH-4753G Lab 11 and contains functions involved in exploring Non-Symmetric Confidence Intervals, specifically 
+    Highest Density Intervals (HDI). The included functions are used to calculate and construct HDIs using the supplied DDT data set and various base stem functions in R. 
+    The methods used in each function are described in detail in the vignette and package documentation.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 8.0.0
+LinkingTo: 
+    Rcpp
+Imports: 
+    bslib,
+    dplyr,
+    ggplot2,
+    glue,
+    Rcpp,
+    shiny
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Depends: 
+    R (>= 3.5)

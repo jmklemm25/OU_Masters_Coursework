@@ -1,0 +1,103 @@
+---
+title: "MATH4753GJMKLab11"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GJMKLab11}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GJMKLab11)
+```
+
+# Lab 11 Description
+
+In this lab we explore the testing of hypothesis through the construction of Non-Symmetric confidence intervals. Specifically, we explore Highest Density Intervals (HDI) and compare them to Equal Tailed Intervals (ETI) by making various functions and a Shiny app.
+
+We are first tasked with creating a generic function `ciNonSym` that calculates Non-Symmetric confidence intervals a population mean and performs a hypothesis test ($H_0: \mu = \mu_0$) about a "ball" interval that is $\mu_0 \pm \epsilon$. This function is demonstrated using the DDT data set. The purpose of this function and task is to show how Non-Symmetric confidence intervals are constructed and used for hypothesis testing.
+
+The second task has use take this `ciNonSym` function and translate it into an interactive Shiny app to explore how changing parameters and data affect the results.
+
+The third task has us further explore how to construct these Non-Symmetric confidence intervals using root-finding techniques to form HDIs. We are first given a helper function `dendiff` that uses a normal distribution with known parameters to calculate the density difference for a given $\alpha_1$ (lower-tail probability) and significance level $\alpha$, which allows for the calculation of $\alpha_2$ (upper-tail probability) within the function. However, the function is used with `stats::uniroot` to search across an interval containing possible $\alpha_1$ values where the difference in density is equal to $0$ and $\alpha_1 + \alpha_2 = \alpha$, thereby allow us to create the HDI where all points within the interval have higher density than those points outside the HDI. We explore this function more by modifying it to provide results for $Y \sim \mathrm{Beta}(3,10)$ and obtain the root which represents $\alpha_1$. Next we generalize this by creating the function `hdicalc` which has a modified `dendiff` function within it. We use this function to compare HDI and ETI results for $Y \sim \mathrm{Beta}(3,10)$ and find that they are not identical because the this Beta distribution is not perfectly symmetrical. Additionally we see that we get the same output values for $\alpha_1$ and $\alpha_2$ when compared to the standalone `dendiff` function. The overall purpose of this function and task is to show how HDIs are constructed and their importance in capturing the points of highest density within a non-symmetric distribution while maintaining a desired $\alpha$ for hypothesis testing, as well as comparing the results if we were to use ETIs.
+
+The last task has us create this package and include a C++ counterpart to the `hdicalc` function as an exercise in packaging C++ code in R. More importantly, doing so allows us to optimize the calculations in a coding language that has a much faster execution speed.
+
+Below is an example of each function and app included in this package and a description of their use and importance:
+
+# `ciNonSym` Example
+
+This function constructs a Non Symmetric Confidence Interval and conducts a hypothesis test ($H_0: \mu = \mu_0$) about a "ball" interval that is $\mu_0 \pm \epsilon$ for a supplied data set and parameters. The output also includes a histogram plot of the supplied data color-coding values based on if they are within the Non Symmetric Confidence Interval or not. The Non Symmetric Confidence Interval itself is determined using the $T$ statistic and this function is specifically for the included DDT data set but can be easily adapted for other data.
+
+```{r, fig.width=7, fig.height=5}
+# Run example
+ciNonSym(d = ddt$LENGTH[ddt$SPECIES == "CCATFISH"],
+alpha = 0.05,
+alpha2 = 0.02,
+mu0 = 45,
+epsilon = 4,
+bins = 25,
+species_name = "CCATFISH",
+river_name = "ALL",
+quant_name = "LENGTH")
+```
+
+# `ciNonSym_app` Example
+
+This function calls the Shiny app that allows for the interactive exploration of `ciNonSym`. The main purpose of this app is to input changes to the base function and see changes in real-time.
+
+```{r}
+# Run example 
+# ciNonSym_app
+```
+
+![](images/Screenshot_2026-07-30_15-15-58.png){width="7in"}
+
+# `dendiff` Example
+
+This function allows for the calculation of a difference in densities between a given $\alpha_1$ (lower-tail probability) and calculated $\alpha_2$ (upper-tail probability) using a defined significance level $\alpha$ to aid in the construction of Non Symmetric Confidence Intervals (specifically HDI) for Normal type random variables . It is meant to be used in conjunction with `stats::uniroot` to obtain the root value of the difference in densities function (represents $\alpha_1$) to further construct the HDI.
+
+```{r}
+# Normal use
+dendiff(0.025, mu = 10, std = 5, alpha = 0.05)
+
+# Root-finding
+stats::uniroot(dendiff, interval = c(0,0.05))
+```
+
+# `dendiff_beta` Example
+
+This function allows for the calculation of a difference in densities between a given $\alpha_1$ (lower-tail probability) and calculated $\alpha_2$ (upper-tail probability) using a defined significance level $\alpha$ to aid in the construction of Non Symmetric Confidence Intervals (specifically HDI) for Beta type random variables . It is meant to be used in conjunction with `stats::uniroot` to obtain the root value of the difference in densities function (represents $\alpha_1$) to further construct the HDI.
+
+```{r}
+# Normal use
+dendiff_beta(0.008, a = 3, b = 10, alpha = 0.05)
+
+# Root finding
+stats::uniroot(dendiff_beta, interval = c(0,0.05))
+```
+
+# `hdicalc` Example
+
+This function constructs HDIs and ETIs for the stem names in the R dpqr suite and allows the two interval methods to be compared. Specifically how this function works is that it will take in three function arguments being the stem name (i.e. "norm"), a list of the stem function parameters and the desired $\alpha$ significance level. The `hdicalc` function contains a nested and modified version of the `dendiff` function that is used to find the difference in density function root value (equal to $\alpha_1$ which is the lower-tail probability) and provide the lower and upper bounds of the HDI and ETI. This `dendiff` function first defines how the $\alpha_1$ and $\alpha_2$ values are calculated with the `dendiff` function itself being a function of $\alpha_1$. The `dendiff` function operates by first calculating $\alpha_1$ and $\alpha_2$ values by doing $\alpha_2 = \alpha - \alpha_1$ it then defines the `dstem` and `qstem` functions from the given stem name in the `hdicalc` arguments. It then calculates the quantiles using the determined $\alpha_1$ and $\alpha_2$ values using `qstem`, which if `nr = TRUE` will then be passed to `dstem` to calculate the difference in densities. With `nr = TRUE` this nested `dendiff` function is used in `stats::uniroot` to find its root value (represents $\alpha_1$ where the difference in densities is equal to $0$). This root value is then supplied to the nested `dendiff` function with `nr = FALSE` to return the quantile values which are the HDI lower and upper bounds for the desired $\alpha$ significance level. Additionally the `dendiff` function is supplied $\alpha/2$ to return the ETI quantile values which are the lower and upper bounds for the desired $\alpha$ significance level allowing for comparison to the HDI. The range of the HDI and ETI are also computed and included as the $\text{upper} - \text{lower}$ bound.
+
+```{r}
+# Run Example
+hdicalc(stem = "beta", args = list(shape1 = 3, shape2 = 10), alpha = 0.05)
+```
+
+# `hdicalcCC` Example
+
+This function is the C++ counterpart to `hdicalc` and utilizes similar methods to perform the same calculations and obtain the same results. It utilizes the bisection method in order to find the roots of `dendiff` instead of calling `stats::uniroot` and as a result it incorporates a tighter tolerance for a more precise estimate of the root. Additionally, it uses R's C API `R::` when it can for computations to prioritize execution speed but will fall back to calling from R when the functions are not initialized.
+
+```{r}
+# Run Example
+hdicalcCC(stem = "beta", args = list(shape1 = 3, shape2 = 10), alpha = 0.05)
+```
