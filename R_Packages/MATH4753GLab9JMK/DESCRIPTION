@@ -1,0 +1,24 @@
+Package: MATH4753GLab9JMK
+Type: Package
+Title: dpqr Stem Functions and Other Tools for Train Lateness Model
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package was made in accordance with MATH-4753G Lab 9 and is a collection of dpqr stem functions to for the train lateness model.
+  Along with the dqpr stem functions, a plotting function and app are made to explore and visualize train lateness probabilities.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.0.0
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Imports: 
+    bslib,
+    dplyr,
+    shiny

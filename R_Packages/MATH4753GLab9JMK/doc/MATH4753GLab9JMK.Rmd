@@ -1,0 +1,90 @@
+---
+title: "MATH4753GLab9JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GLab9JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GLab9JMK)
+```
+
+# Lab 9 Description
+
+This lab has us construct dqpr stem functions for the Train Lateness Model. We are first tasked with finding the Probability Density Function (PDF) and the Cumulative Distribution Function (CDF) which we find to be:
+
+$$f(y) = \begin{cases}
+\frac{3}{500}(25-y^2), \quad \text{for} \space \space -5<y<5 \\
+0, \quad \text{else} \end{cases}$$
+
+$$F(y) = \begin{cases} 0, \quad \text{for} \space \space y\le-5 \\ 
+\frac{3}{20}y-\frac{1}{500}y^3+\frac{1}{2}, \quad \text{for} \space \space -5<y<5 \\
+1, \quad \text{for} \space \space y\ge5  \end{cases}$$
+
+With those equations we make our dpqr stem functions as well as a composite function of `dtrain()` and `ptrain()` to calculate and visualize train lateness probabilities $P(a\le Y \le b)$ when supplied an interval $(a, b)$ and a Shiny app to interactively explore the composite function. Below are descriptions and examples of all functions included in this app.
+
+# `dtrain()` Example
+
+This function calculates and outputs the densities for specific $y$ values and represents the relative likelihood, or more simply, the height of the PDF curve at that $y$ value. It utilizes the PDF function and `ifelse()` to control and calculate the densities.
+
+```{r}
+# dtrain() Example
+dtrain(y = 0)
+```
+
+# `ptrain()` Example
+
+This function calculates and outputs the lower-tail probability for a specific $y$ value and is specifically the CDF which calculates $P(Y\le y)$. It utilizes the CDF function and `case_when()` to control and calculate the lower-tail probability.
+
+```{r}
+# ptrain() Example
+ptrain(y = 0)
+```
+
+# `qtrain()` Example
+
+This function calculates and outputs the quantile value ($y$) for a supplied lower-tail probability and is specifically the inverse CDF which calculates the quantile value ($y$) using the w-f theorem and root finding from an objective function. It utilizes the CDF function minus a $w$ value where $W\sim \mathrm{Unif}(0,1)$ and `uniroot()` to find the quantile value ($y$) from $F(y) - w = 0$.
+
+```{r}
+# qtrain() Example
+qtrain(p = 0.5)
+```
+
+# `rtrain()` Example
+
+This function calculates and outputs random values from the Distribution used to Model Train Lateness by using the w-f theorem and root finding from an objective function. It utilizes the CDF function minus a $w$ value where $W\sim \mathrm{Unif}(0,1)$ and `uniroot()` to find random values from $F(y) - w = 0$ for a supplied sample size $n$. Additionally, the function outputs two plots which are the plot of the CDF for a specific $w$ value and then a histogram of the randomly generated values along with a theoretical distribution curve overlay for comparison.
+
+```{r, fig.width=7, fig.height=5}
+# rtrain() Example
+v <- rtrain(n = 10000, w = 0.4)
+
+# Show generated values
+head(v, 10)
+```
+
+# `mytrain()` Example
+
+This composite function of `dtrain()` and `ptrain()` calculates the lower-tail probability for a set interval from $a$ to $b$ as $P(a\le Y \le b)$ and outputs a plot showing the PDF with the area calculated by the CDF colored and enclosed. Additionally, the plot has text overlay for the area value enclosed and it can be stored in a variable.
+
+```{r, fig.width=7, fig.height=5}
+# mytrain() Example
+mytrain(a = -3, b = 2)
+```
+
+# `mytrain_app()` Example
+
+This function calls a Shiny app that is a way to interactively explore the `mytrain()` function. The app allows you to use a slider to update $a$ and $b$ values and the plot in real-time. Additionally, you can use mouse click-and-drag to select an area to update the $a$ and $b$ values and the plot. The app also supports mouse-click to get plot coordinates and double-click to reset the slider.
+
+```{r}
+# mytrain_app() Example
+# mytrain_app()
+```
