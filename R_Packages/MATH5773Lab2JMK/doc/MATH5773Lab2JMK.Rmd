@@ -1,0 +1,128 @@
+---
+title: "MATH5773Lab2JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH5773Lab2JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH5773Lab2JMK)
+```
+
+# Lab 2 Description
+
+The purpose of this lab is to understand further concepts of regression analysis such as matrix algebra and notation of least squares estimation, the process of least squares estimation through grid approximation and gradient descent and finally what can be obtained from R `lm` model objects.
+
+We first begin the lab showing that the simple linear regression model can be represented as $Y_i \overset{iid}{\sim} N(\beta_0+\beta_1x_i, \sigma^2)$, as well as in matrix notation as $\boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta}+\boldsymbol{\epsilon}$. We then show that using first principles and matrix algebra we can calculate estimates for $\beta$ parameters, their confidence intervals and the Sum of Squared Errors.
+
+We are also tasked with deriving $\boldsymbol{\hat{\beta}} = (X'X)^{-1}X'Y$ and then explore the process of least squares estimation through grid approximation and gradient descent which is given by the equation:
+
+$$\hat{\beta}_{i+1} = \hat{\beta}_i - s \nabla_{\hat{\beta}} SSE$$
+
+We are then tasked with exploring R `lm` model objects and what can be obtained from them and required to calculate $\boldsymbol{\hat{\beta}}$ using matrices by hand.
+
+Throughout the whole lab we create three functions `mylm()`, `graddesc()`, and `lmblast()` all of which are described and demonstrated below.
+
+# `mylm()` Example
+
+This function explores regression analysis using principles of matrix notation and algebra. It was created to show that calculating parameter estimates, confidence intervals and other metrics can be done this way and validated with R's `lm()`. The following example shows how the function works and what is obtained with the included SPRUCE data set:
+
+```{r, fig.width=7, fig.height=5}
+# Example of function
+mod1 <- mylm(spruce$BHDiameter, spruce$Height, alpha = 0.05)
+
+# beta estimates
+mod1$betahats
+
+# CI for beta estimates
+mod1$ci_est
+
+# Design matrix
+mod1$X
+
+# Response variable matrix
+mod1$Y
+
+# Sum of Squared Errors
+mod1$SSE
+
+# Supplied alpha level
+mod1$alpha
+
+# Regression plot - already printed by default
+# mod1$plot
+```
+
+# `graddesc()` Example
+
+This function explores the process of least squares estimation using gradient descent defined by the equation:
+
+$$\hat{\beta}_{i+1} = \hat{\beta}_i - s \nabla_{\hat{\beta}} SSE$$
+
+It was created to demonstrate the convergence of $\beta$ parameter estimates to values that minimize SSE. The following example shows how the function works and what is obtained with the included FIREDAM data set:
+
+```{r, fig.width=7, fig.height=5}
+# Example
+# Make design matrix
+XX <- matrix(c(rep(1, length(fire$DISTANCE)), fire$DISTANCE), ncol = 2, byrow = FALSE)
+
+# Set Y
+YY <- matrix(fire$DAMAGE, ncol = 1)
+
+# Make model
+mod <- lm(DAMAGE~DISTANCE, data = fire)
+
+# Run function
+graddesc(binit = c(10,4), s  = 0.001, iter = 500, ylm = mod,  X = XX, Y = YY)
+```
+
+# `lmblast()` Example
+
+This function explores what can be obtained from R `lm` model objects. It was created to demonstrate that but also to provide a way to consolidate regression analysis metrics and parameters for further interpretation, analysis and model consideration or refinement. The following example shows how the function works and what is obtained with the included FIREDAM data set:
+
+```{r}
+# Example
+# Make model object
+mod <- lm(DAMAGE~DISTANCE, data = fire)
+
+# Run function
+modbl <- lmblast(mod, alpha = 0.05)
+
+# Model rsquared
+modbl$Rsquared
+
+# Model residuals
+modbl$Residuals
+
+# Model design matrix
+modbl$Design_Matrix
+
+# Model response vector
+modbl$Response_Vector
+
+# Model AIC
+modbl$AIC_val
+
+# Variance estimate from model
+modbl$Variance
+
+# Beta parameter CI 
+modbl$CI_param
+```
+
+# `spruce.R`
+
+A file containing the metadata for the SPRUCE data set.
+
+# `fire.R`
+
+A file containing the metadata for the FIREDAM data set.

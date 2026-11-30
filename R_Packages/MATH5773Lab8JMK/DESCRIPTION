@@ -1,0 +1,30 @@
+Package: MATH5773Lab8JMK
+Type: Package
+Title: Principles of Experimental Design Using The EPOXY Data Set
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package was made in accordance with MATH-5773 Lab 8 and is an exploration of principles of experimental design using the EPOXY data set.
+  The package includes two functions and one SHINY app. The first function also for the changing of reference baselines in the EPOXY data set and the other is for consolidating useful information and visualizations of the experiment being consider (see vignette for more detail). Then the SHINY app is an interactive combination of both functions.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.1.1
+Depends: 
+    R (>= 3.5)
+Imports: 
+    bslib,
+    dplyr,
+    forcats,
+    ggplot2,
+    shiny
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3

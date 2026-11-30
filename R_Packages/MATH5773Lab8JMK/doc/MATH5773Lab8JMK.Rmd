@@ -1,0 +1,84 @@
+---
+title: "MATH5773Lab8JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH5773Lab8JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH5773Lab8JMK)
+```
+
+# Lab 8 Description
+
+The purpose of this lab was to familiarize ourselves with the principles of experimental design by considering the EPOXY data set and what the experiment set out investigate. The experiment itself wanted to determine anti-corrosive behavior of several different epoxy coatings formulated with zinc pigments when applied on steel sheets and which was best. The researchers used four different coatings listed below:
+
+![](images/Screenshot_2026-10-14_11-00-40.png)
+
+These four coatings were applied to the steel sheets and tested for corrosion rates at three different exposure times ($1$ day, $60$ days, and $120$ days). This variable is included to control for the influence exposure time most certainly has on the corrosion rate of the materials. The exposure to the steel sheets was was immersion in de-ionized and de-aerated water.
+
+The researchers used a random-block design and assigned the steel sheets with each coating system to each exposure time in random order for the final blocks as follows:
+
+![](images/Screenshot_2026-10-14_11-03-28.png)
+
+The corrosion rate was measured after exposure in nanoamperes per square centimeter. The following model was then fit with the resulting data:
+
+$$
+E(y) = \beta_0 + \underbrace{\beta_1 x_1 + \beta_2 x_2 + \beta_3 x_3}_{\substack{\text{Epoxy System Terms} \\ \text{(Treatments)}}} + \underbrace{\beta_4x_4 + \beta_5x_5}_{\substack{\text{Exposure Time Terms} \\ \text{(Blocks)}}}
+$$
+
+Determining the best anti-corrosion coating requires further analysis but the researchers did determine that there is a statistically significant difference in the anti-corrosive behavior of the coatings.
+
+For the purposes of this lab we created two functions and a SHINY app which are described in more detail below:
+
+# `myrebase()` Example
+
+This function was made to change the reference baseline of the model fit (see above). This has implications on how the $\beta$ estimate coefficients are interpreted and what is represented by $\hat{\beta_0}$. Here the user can choose what the desired reference baselines are for the SYSTEM and EXP-TIME factors. An example is shown below:
+
+```{r}
+# First baseline 
+df <- myrebase(df = epoxy, SYSTEM_base = 1, EXP_base = 1)
+ylm <- lm(CORRATE ~ SYSTEM + `EXP-TIME`, data = df)
+summary(ylm)
+
+# Second baseline
+df <- myrebase(df = epoxy, SYSTEM_base = 2, EXP_base = 60)
+ylm <- lm(CORRATE ~ SYSTEM + `EXP-TIME`, data = df)
+summary(ylm)
+```
+
+# `gginterval()` Example
+
+This function was made to consolidate information pertaining to a model fit and provide useful a visualization in the form of boxplots. Here a named list containing the $\beta$ estimates and their respective $100(1-\alpha)\%$ confidence intervals, and a plot containing boxplots of the corrosion rates for each exposure time are returned as output. Below is an example of the function:
+
+```{r, fig.height=5, fig.width=7}
+# Example
+dfr <- myrebase(SYSTEM_base = 2, EXP_base = 60)
+gginterval(dfr, 0.05)
+```
+
+# `epoxyapp()` Example
+
+The purpose of this function is to call the SHINY app that allows you interactively use both `myrebase()` and `gginterval()` on the EPOXY data set. The app allows to rebase the EXP-TIME and SYSTEM factors, and change the desired $\alpha$ level. The app displays the boxplots, point estimates for the $\beta$ coefficients and their respective $100(1-\alpha)\%$ confidence intervals. Below is an example of how to call the app:
+
+```{r}
+# Example
+# epoxyapp()
+```
+
+# `globals.R`
+
+This file is included to clear warnings from `devtools::check()` pertaining to undefined global variables.
+
+# `epoxy.R`
+
+This file is included to provide information about the EPOXY data set.

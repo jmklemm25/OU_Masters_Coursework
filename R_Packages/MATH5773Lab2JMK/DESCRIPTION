@@ -1,0 +1,24 @@
+Package: MATH5773Lab2JMK
+Type: Package
+Title: Exploration of Least Squares Estimation and Regression Analysis Through Matrices 
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package was made in accordance with MATH-5773 Lab 2 and contains functions that explore least squares estimation and regression analysis through matrices.
+  Their purpose is to be used as demonstrations of least squares estimation using matrices and the process by which parameters converge where the sum of squared errors is minimized. The package also includes two data sets which are SPRUCE and FIREDAM. 
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.1.0
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Depends: 
+    R (>= 3.5)
+Imports: 
+    ggplot2
