@@ -1,0 +1,84 @@
+---
+title: "MATH4753GLab4JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GLab4JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GLab4JMK)
+```
+
+# S3 Object-Oriented Programming
+
+R's foundational Object Oriented Programming (OOP) System is called S3. At its core OOP is the assigning of a classes to objects in which they allow for functions to be tailored to them through specific methods. In this package this is demonstrated where a function called `mybiplot` returns an object of class 'math4753biplot'. This object then has custom methods defined from the generic functions `print()` and `summary()`.
+
+# `mybiplot` Examples
+
+The following examples show how this function is used and what to expect in terms of outputs when using k = 1,2 and 3. The included EPAGAS data set will also be used for these demos.
+
+## k = 1
+
+```{r, fig.width=7, fig.height=5}
+# First define the output to see what is in the list
+l <- mybiplot(x = epagas$MPG, k = 1)
+l$x
+l$y
+l$k
+
+# This will show that it is of class "math4753biplot"
+class(l)
+
+# The summary gives the summary table specfied to this class
+summary(l)
+
+# The histogram is obtained through print() - specfied to this class
+print(l)
+```
+
+## k = 2
+
+```{r, fig.width=7, fig.height=5}
+# First define the output to see what is in the list
+l <- mybiplot(x = epagas$MPG, k = 2)
+l$x
+l$y
+l$k
+
+# This will show that it is of class "math4753biplot"
+class(l)
+
+# The summary gives the summary table specfied to this class
+summary(l)
+
+# The histogram is obtained through print() - specfied to this class
+print(l)
+```
+
+## k = 3
+
+```{r, fig.width=7, fig.height=5}
+# First define the output to see what is in the list
+l <- mybiplot(x = epagas$MPG, k = 3)
+l$x
+l$y
+l$k
+
+# This will show that it is of class "math4753biplot"
+class(l)
+
+# The summary gives the summary table specfied to this class
+summary(l)
+
+# The histogram is obtained through print() - specfied to this class
+print(l)
+```

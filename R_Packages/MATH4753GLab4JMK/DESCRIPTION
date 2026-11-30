@@ -1,0 +1,27 @@
+Package: MATH4753GLab4JMK
+Type: Package
+Title: S3 OOP Demonstration 
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package is made in accordance with MATH-4753G Lab 4 guidlines. 
+  The purpose is to demostrate S3 (Object Oriented Programming) and its usefulness. 
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.0.0
+Depends: 
+    R (>= 3.5)
+Imports: 
+    dplyr,
+    ggplot2,
+    rlang,
+    stats
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr

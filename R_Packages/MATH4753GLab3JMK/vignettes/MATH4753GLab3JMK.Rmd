@@ -1,0 +1,37 @@
+---
+title: "MATH4753GLab3JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GLab3JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GLab3JMK)
+```
+
+# Lab 3 Package Description
+
+The purpose of this lab is to create a basic R package that passes standard checks with zero errors, warnings, or notes. This package contains a core function, `ggmytable`, which utilizes `dplyr` and `ggplot2` to wrangle input data and produce two outputs: a summary table (containing calculated means and sample sizes) and a bar plot.
+
+The `ggmytable` function is designed to accept a data frame, two categorical variables (one serving as a grouping variable), and one quantitative variable. Additionally, this package includes the `ddt` and `mtbe` data sets to run examples and demonstrate the function's capabilities.
+
+# `ggmytable()` Example
+
+In the following example, we will use the included `ddt` data set. We will assign the categorical variables `RIVER` and `SPECIES` (with `SPECIES` acting as the grouping variable) and use `DDT` as our quantitative variable. The output will result in a summary table that contains the mean DDT level for each species of fish and the number of each species of fish in the data set. Then the bar plot represents the count of each species of fish in each river sampled:
+
+```{r, fig.width=7, fig.height=5}
+# Run example
+ex <- ggmytable(ddt, x = "RIVER", y = "SPECIES", z = "DDT", Title = "DDT Example")
+
+ex$summ
+ex$bar_plot
+```
