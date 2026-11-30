@@ -1,0 +1,101 @@
+---
+title: "MATH4753GLab5JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GLab5JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GLab5JMK)
+```
+
+# Lab 5 Description
+
+This lab is an extension on Lab 4 and the exploration of S3 Object-Oriented Programming in R. Here we create a constructor function called `boxhist` that functions in wrangling a data frame into numeric and character variables, then generates descriptive boxplots and histograms for each numeric variable present, and also provides boxplot summary statistics and Z-score outliers. The class of the output object is also called `boxhist` and it has class specific `print`, `plot` and `summary` functions. The `print.boxhist` displays the boxplot and histogram pairs for each numeric variable, `plot.boxhist` generates and displays barplots for the character variables and `summary.boxhist` provides the outliers derived from both the boxplot and Z-score method. Below are examples for the constructor function and its class specific methods using the included example data set `ddt`:
+
+# `boxhist` Example
+
+Here we will use the `ddt` data set and create a `boxhist` object and show what it contains:
+
+```{r, fig.width=7, fig.height=5}
+# Create object
+l <- boxhist(ddt)
+
+# Data frame of numeric variables
+l$df_num
+
+# Data frame of character variables
+l$df_char
+
+# Plots - boxplots and histograms
+l$plots
+
+# Boxplot summary statistics
+l$taildata
+
+# Z-score outliers
+l$possibleout
+
+# Number of character variables
+l$n_char
+
+# Number of numeric variables
+l$n_num
+```
+
+# `print.boxhist` Example
+
+Here we will show an example of how to use the `print.boxhist` method:
+
+```{r, fig.width=7, fig.height=5}
+# Create object
+l <- boxhist(ddt)
+
+# Print by calling object - will require user input to move through plots
+l
+
+# Print by using function - will require user input to move through plots
+print(l)
+
+# Print with which to choose specific variable
+print(l, which = 2)
+```
+
+# `plot.boxhist` Example
+
+Here we will show an example of how to use the `plot.boxhist` method:
+
+```{r, fig.width=7, fig.height=5}
+# Create object
+l <- boxhist(ddt)
+
+# Plot with which to choose specific variable
+plot(l, which = 2)
+
+# Plot without which - will require user input to move through plots
+plot(l)
+```
+
+# `summary.boxhist` Example
+
+Here we will show an example of how to use the `summary.boxhist` method:
+
+```{r}
+# Create object
+l <- boxhist(ddt)
+
+# Summary without which - will require user input to move through outputs
+summary(l)
+
+# Summary with which to choose specific variable
+summary(l, which = 2)
+```

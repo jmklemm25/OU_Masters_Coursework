@@ -1,0 +1,31 @@
+Package: MATH4753GLab5JMK
+Type: Package
+Title: Descriptive plot generation and outlier detection
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package is made in accordance with MATH-4753G Lab 5 guidlines. 
+  The purpose is to create a function that generates a set of descriptive plots given a data frame containing numeric and character variables.
+  Additionally, the function will assist in outlier detection using both the boxplot method and Z-score method.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.0.0
+Depends: 
+    R (>= 3.5)
+Imports: 
+    dplyr,
+    ggplot2,
+    graphics,
+    grDevices,
+    patchwork,
+    purrr,
+    rlang
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
