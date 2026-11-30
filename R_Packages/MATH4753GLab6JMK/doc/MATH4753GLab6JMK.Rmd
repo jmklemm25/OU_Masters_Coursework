@@ -1,0 +1,153 @@
+---
+title: "MATH4753GLab6JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GLab6JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GLab6JMK)
+library(purrr)
+```
+
+# Lab 6 Task 1
+
+The first task in this lab has us explore the Binomial distribution. Specifically we are given a function that runs simulated binomial experiments that are then constructed into a barplot. As the number of simulations increases (iterations) we see that the barplot converges to the theoretical shape of a binomial distribution for the probability and sample size we define. Additionally, we make additions to the given function and create a constructor function with a summary method that allows for the inspection of sampling variability between simulations.
+
+## `mybincon` Example
+
+Below are examples of what to expect when using the `mybincon` function. We will look at each element returned in the output as well as how the barplots change as `iter` increases:
+
+```{r, fig.width=7, fig.height=5}
+# Create variable with output
+l <- mybincon(iter = 10, n = 10, p = 0.6)
+
+# Shows specific class
+class(l)
+
+# Estimated proportions for each value in sample
+l$estp
+
+# The simulated experiements and the sampled successes and failures
+head(l$sim)
+
+# Midpoints from the barplot
+l$mdpts
+
+# Using purrr::map to show three different barplots of increasing iter
+l <- purrr::map(c(100,1000,10000), 
+                \(x) mybincon(iter = x, 
+                              n = 10, 
+                              p = 0.6, 
+                              plot = TRUE, 
+                              name = "Your name"))
+```
+
+The `estp` output is the estimated proportions of each number of successes (relative frequencies), which is useful for downstream calculations. The `sim` output gives you the outcomes from each iteration which is also useful for downstream calculations (see next section). The `mdpts` output give you the midpoint values of each bar in the barplot along the x-axis, which is useful if you plan to overlay any additional elements on the barplot itself.
+
+## `summary.MATH4753GLab6JMK` Example
+
+This class specific method takes the `sim` output and calculates the standard deviation of each binomial experiment simulation (defined by iteration). This is useful to determine sampling variability between simulations.
+
+```{r}
+# Create variable with output
+l <- mybincon(iter = 100, n = 10, p = 0.6)
+
+# Gets the stdev for each simulated experiment
+summary(l)
+```
+
+## `mybincon_ElucSQD` Example
+
+Below is an example of how to use the `mybincon_ElucSQD` supplementary function. The output will give you the Euclidean Squared Distances between the calculated true theoretical proportions and the simulated proportions from `mybincon`. This is useful to see how well the simulated proportions compare to their true theoretical values:
+
+```{r}
+# Give vector of iterations to compare
+mybincon_ElucSQD(n = 10, p = 0.6, it = c(100, 1000, 10000))
+```
+
+# Lab 6 Task 2
+
+The second task in this lab has us expand our simulations to explore the Multinomial distribution. We are given a function that runs simulated multinomial experiments and computes the relative frequencies across multiple defined categories. To evaluate the behavior of these simulations as the number of iterations increases we build a function that plots the progression of convergence. By calculating the squared distances between successive iteration steps we are able to visualize how the simulated relative frequency values stabilize and converge toward the true theoretical probabilities.
+
+## `mymultcon` Example
+
+I made a constructor function for the multinomial distribution function that was provided. There are currently no defined methods for it, but this was done in anticipation that there will be in the future.
+
+```{r, fig.width=7, fig.height=5}
+# With plot = TRUE
+l <- mymultcon(iter = 10, n = 10, p = c(6,4)/10, plot = TRUE)
+
+# Shows specific class
+class(l)
+
+# Estimated proportions for each value in sample
+l$estp
+
+# The simulated experiements and the sampled successes and failures
+head(l$sim)
+
+# Midpoints from the barplot
+l$mdpts
+```
+
+The `estp` output is the estimated proportions of each number of successes (relative frequencies), which is useful for downstream calculations. The `sim` output gives you the outcomes from each iteration which is also useful for downstream calculations (see next section). The `mdpts` output give you the midpoint values of each bar in the barplot along the x-axis, which is useful if you plan to overlay any additional elements on the barplot itself.
+
+## `plot_mymultcon_converge` Example
+
+The following supplemental function was made to compute and plot the convergence progression of simulated relative frequencies for the defined multinomial experiments. It shows that by calculating the squared distances between successive iterations the simulated relative frequency values stabilizes as the number of iterations increases.
+
+```{r, fig.width=7, fig.height=5}
+plot_mymultcon_converge(n = 10, p = c(2,3,5)/10, it = seq(10, 1000, by = 10))
+```
+
+# Lab 6 Task 3
+
+The third task in this lab has us expand our simulations even further to explore the Hypergeometric distribution. We are given a function that runs simulated hypergeometric experiments to model probability when sampling without replacement and computes the relative frequencies of observed successes. The main goal here was to update the function to use `ggplot` style plotting.
+
+## `myhypergcon` Example
+
+I made a constructor function for the hypergeometric distribution function that was provided after it was updated to use `ggplot` style plotting. There are currently no defined methods for it, but this was done in anticipation that there will be in the future.
+
+```{r, fig.width=7, fig.height=5}
+# Get output from function
+l <- myhypergcon(iter = 1000, n = 10, N = 20, r = 12, plot = TRUE)
+
+# Show relative frequencies
+l$props
+```
+
+# Lab 6 Task 4
+
+The fourth task in this lab has us explore the analysis of one-shot device reliability. We are instructed to make function to determine the confidence level used to assess one-shot device reliability.
+
+## `conf_level_oneshot` Example
+
+```{r}
+# Calculate the confidence level
+conf_level_oneshot(n = 15, k = 1, p = 0.12)
+```
+
+The output provides the confidence level which tells us how confident we can be that the true failure rate of the one-shot device is at or below our specified threshold given the observed sample data.
+
+# Lab 6 Task 5
+
+The fifth task in this lab has use concepts from one-shot device reliability and apply it to a different problem. The issue we are faced with is the airline overbooking problem. We are instructed to make function to determine the minimum number of tickets an airline needs to sell to ensure a flight is full given some customers may not show up for the flight while also minimizing the amount the flight is overbooked. Essentially we need to determine the optimal number of tickets a flight needs to sell in order to keep the probability of overbooking a flight closest to a certain threshold.
+
+## `overbook_binair` Example
+
+```{r}
+# Calculate optimal ticket number to sell
+overbook_binair(N = 200, p = 0.95, gam = 0.2)
+```
+
+The output provides us with the optimal number of tickets the airline should sell given they want to keep the probability of overbooking ($\gamma$) closest to a certain threshold.

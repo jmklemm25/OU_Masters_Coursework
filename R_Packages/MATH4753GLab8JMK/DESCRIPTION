@@ -1,0 +1,24 @@
+Package: MATH4753GLab8JMK
+Type: Package
+Title: Availability of an Up/Down Maintained System Simulations
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package was completed in accordance with MATH-4753G Lab 8 and explores the availability of an Up/Down maintained system.
+  The purpose is to simulate, explore and describe the properties two random variables 'A' and 'B' 
+  which represent the cycle of availability of the maintained system and the total cycle time of the maintained system respectively.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.0.0
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Imports: 
+    bslib,
+    shiny

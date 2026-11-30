@@ -1,0 +1,63 @@
+---
+title: "MATH4753GLab8JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GLab8JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GLab8JMK)
+```
+
+# Lab 8 Description
+
+In this lab we explore the availability of an Up/Down maintained system. We are tasked with first determining and describing the properties of two bivariate random variables $A$ and $B$. We are given that $A$ represents cycle of availability and is $\frac{X}{X+Y}$ where $X$ is up time and $Y$ is down time. We are also given that $B$ represents total cycle time and is $X+Y$. Included with this package is a working of this problem and the solution to the properties for both $A$ and $B$. We find that $A\sim\mathrm{Unif}(0,1)$ and that $B\sim\mathrm{Gamma}(2,1)$. We also determine the theoretical mean and variance for each, where $E(A) = \frac{1}{2}$, $V(A) = \frac{1}{12}$, $E(B) = 2$, and $V(B) = 2$. Then with that information we are tasked to construct functions to simulate these bivariate random variables to demonstrate that as iterations increase these simulated values converge to their theoretical values and distribution shape. Three functions were made with one to simulate $A$ using any means, one to simulate $B$ using any means and one to simulate $B$ using the w-f theorem and optimization of an objective function which is determined as $w - (1 - (b+1)\cdot e^{-b}) = 0$. Lastly, a Shiny app was made for the function using the w-f theorem to simulate $B$ and was also included as function in this package to call the app. Below are usage examples of all functions.
+
+# `mysimA` Example:
+
+This function simulates $A = \frac{X}{X+Y}$ and does so using `rexp(iter, rate = 1)` to generate values for $X$ and $Y$ because we know by definition that these random variables follow an exponential distribution with a rate equal to 1. The output gives us the histogram of the simulation and the calculated parameters based on the iterations chosen and also the theoretical variance for comparison. Additionally the histogram includes a blue line for the theoretical densities based on $A\sim\mathrm{Unif}(0,1)$.
+
+```{r, fig.width=7, fig.height=5}
+# Example mysimA
+mysimA(iter = 1000)
+```
+
+# `mysimB` Example:
+
+This function simulates $B = X+Y$ and again does so using `rexp(iter, rate = 1)` to generate values for $X$ and $Y$ because we know by definition that these random variables follow an exponential distribution with a rate equal to 1. The output gives us the histogram of the simulation and the calculated parameters based on the iterations chosen and also the theoretical variance for comparison. Additionally the histogram includes a blue line for the theoretical densities based on $B\sim\mathrm{Gamma}(2,1)$.
+
+```{r, fig.width=7, fig.height=5}
+# Example mysimA
+mysimB(iter = 1000)
+```
+
+# `wfsimB` Example:
+
+This function simulates $B = X+Y$ and does so using the w-f theorem through the optimization of the objective function $w - (1 - (b+1)\cdot e^{-b}) = 0$ to generate values for $B$. Values for $w$ are obtained through `runif(iter)`. The output gives us the histogram of the simulation and the calculated parameters based on the iterations chosen and also the theoretical variance for comparison. Additionally the histogram includes a blue line for the theoretical densities based on $B\sim\mathrm{Gamma}(2,1)$.
+
+```{r, fig.width=7, fig.height=5}
+# Example mysimA
+wfsimB(iter = 10000)
+```
+
+# `wfsimB_app` Example:
+
+This function calls a Shiny app that allows you to explore `wfsimB` interactively. Iterations can be changed the histogram and output data updated by request.
+
+```{r}
+# Example of how to run app
+# wfsimB_app()
+```
+
+# globals.R
+
+This file is included to clear a `devtools::check()` note for `mysimB()` and `wfsimB()` where $x$ is used in `dgamma()` but not a defined variable. `utils::globalVariables("x")`.

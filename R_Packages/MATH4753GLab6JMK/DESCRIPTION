@@ -1,0 +1,26 @@
+Package: MATH4753GLab6JMK
+Type: Package
+Title: Probability Distribution Simulations and Other Tools
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package was completed in accordance with MATH-4753G Lab 6 and provides a suite of functions to simulate Binomial, Multinomial, and Hypergeometric experiments. It also includes tools for analyzing convergence to theoretical probabilities, one-shot device reliability testing, and airline overbooking optimization.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Depends: 
+    R (>= 4.1)
+Config/roxygen2/version: 8.0.0
+Imports: 
+    purrr,
+    ggplot2,
+    stats,
+    rlang
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
