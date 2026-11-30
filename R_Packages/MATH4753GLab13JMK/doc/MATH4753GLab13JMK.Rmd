@@ -1,0 +1,48 @@
+---
+title: "MATH4753GLab13JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GLab13JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GLab13JMK)
+```
+
+# Lab 13 Description 
+
+This lab had us explore concepts of Simple Linear Regression (SLR) and other regression techniques using the SPRUCE data which is included in this package. We first begin by plotting the SPRUCE data with Height as our dependent variable and BHDiameter as the independent variable. We then fit a "LOESS" line to the data and see that the data supports a curved line rather than a straight one.
+
+From here we use R's `lm()` function and put together the SLR equation from its output and then fit a SLR line to the SPRUCE data as we did before with the "LOESS" line. To fully assess the use of SLR we look at a plot of residuals vs. fitted values with a "LOESS" line and see that the first assumption of SLR is violate. We see that the assumption that $\epsilon_i \overset{\mathrm{iid}}{\sim} \mathrm{N}(0, \sigma^2)$ does not hold because the diagnostic plot (residuals vs. fitted values) indicates that $E(\epsilon_i|\hat{y}_i)$ does not uniformly and randomly vary close to $0$ and that there is a clear pattern showing that our model has been misspecified.
+
+This misspecification leads us to testing if the regression fit would be better with a quadratic term in the regression model versus without. We fit the same data as before and compared the adjusted $R^2$ between the two and concluded that adding the quadratic term did indeed improve the models fit to the data.
+
+Once this was done we needed to create a Shiny app that demonstrates all components of the lab.
+
+# `SLR_app` Example
+
+This Shiny app combines all three line fits explored in the lab with those being "LOESS", Linear and Quadratic. Each plot consists of the SPRUCE data with Height as our dependent variable and BHDiameter as the independent variable. Included is brush interactivity in which you can select points on any plot and it will remove those data points and remake each plot. Below is an example of how to run it as well as a screenshot of the working app:
+
+```{r}
+# Run app
+# SLR_app()
+```
+
+![](images/Screenshot_2026-08-11_13-46-09.png){width="7in"}
+
+# spruce.R
+
+This is the description file for the SPRUCE data set included in the package.
+
+# globals.R
+
+This is included to clear notes from `devtools::check()` where it indicates that global variables are undefined.

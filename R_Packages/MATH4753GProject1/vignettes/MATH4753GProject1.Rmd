@@ -1,0 +1,59 @@
+---
+title: "MATH4753GProject1"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GProject1}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GProject1)
+```
+
+# Project 1 Description
+
+Airlines want to fill their flights to capacity but observe that a certain proportion of ticket buyers will not show up for their flight. So, in order to keep the flights full they choose to overbook the flights. The issue then is the airlines don't want to overbook too much otherwise they run the risk of losing customers and ultimately revenue. The purpose of this project is to develop methods and solutions to this airline overbooking problem. The project requires us to model the scenario, define objective functions and ultimately determine the optimal number of tickets an airline needs to sell given a set of parameters. Solutions to this problem could be obtained in two different ways, using a discrete case through the Binomial distribution or using a continuous case through the Normal Approximation of the Binomial. Both were done in this project and all functions included in this package were modeled in a separate HTML document that is included with the final submission and this package.
+
+# `obj_fun_discrete` Example
+
+This function uses the discrete case solution of the airline overbooking problem by utilizing the Binomial distribution to generate probabilities for which our defined parameters are satisfied across a range of tickets sold ($n$). It is important to note that to find the optimal range of $n$ values this requires reasonable consideration to how many tickets will need to be sold on the minimum and maximum. Furthermore, the absolute value of the probabilities are taken and then the index of the minimum is determined and used to find the $n$ value within the range that minimizes the overbooking constraint $\gamma$. The output provided by this function is the optimal ticket number for the given parameters and a plot to help visualize the determination of this value (objective function in blue and the absolute value of this function in red).
+
+```{r, fig.width=7, fig.height=5}
+# Discrete example
+obj_fun_discrete(n = 200:220, N = 200, p = 0.95, gam = 0.2, plot = TRUE)
+```
+
+# `obj_fun_continuous` Example
+
+This function uses the continuous case solution of the airline overbooking problem by utilizing the Normal Approximation of the Binomial to generate probabilities for which our defined parameters are satisfied across a range of tickets sold ($n$). As before, it is important to note that to find the optimal range of $n$ values this requires reasonable consideration to how many tickets will need to be sold on the minimum and maximum. The output provided by this function is the optimal ticket number for the given parameters through a similar method as for the discrete case by using the absolute value of the objective function and finding its minimum, as well as computing the root of the objective function itself. Additionally the output includes a plot to help visualize the determination of this value by showing where the objective function crosses the x-axis at the absolute value determined optimal ticket number.
+
+```{r, fig.width=7, fig.height=5}
+# Continuous example
+obj_fun_continuous(n = 200:220, N = 200, p = 0.95, gam = 0.2, plot = TRUE)
+```
+
+# `overbooking_obj_funcs` Example
+
+This function is included as a combination of both solution cases - discrete and continuous. The purpose of having this is it being an "all-in-one" function containing all useful information to solving the airline overbooking problem, as well as being directly used in the `overbook()` shiny app. The output of this function is both plots and a list containing parameters and the optimal ticket numbers calculated by all methods mentioned.
+
+```{r, fig.width=7, fig.height=5}
+# Combined example
+overbooking_obj_funcs(200:220, 200, 0.95, 0.2, plot = "Both")
+```
+
+# `overbook` Example
+
+This is the shiny app using the `overbooking_obj_funcs` function and allows for the exploration of solutions to the airline overbooking problem with both cases - discrete and continuous. The app itself provides sliders for all parameters that go into the `overbooking_obj_funcs` function and shows output values and plots that update automatically.
+
+```{r}
+# Run the app
+# overbook() - uncomment to run
+```

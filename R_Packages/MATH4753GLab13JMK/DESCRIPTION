@@ -1,0 +1,25 @@
+Package: MATH4753GLab13JMK
+Type: Package
+Title: Exploration of Simple Linear Regression
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This lab was completed in accordance with MATH-4753G Lab 13 and contains a single Shiny app that is to be used to explore Simple Linear Regression using the included SPRUCE data set.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Depends: 
+    R (>= 3.5)
+Config/roxygen2/version: 8.0.0
+Imports: 
+    bslib,
+    ggplot2,
+    shiny
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
