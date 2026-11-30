@@ -1,0 +1,6 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  MATH4753GLab12JMK: MATH4753GLab12JMK.html
+last_built: 2026-08-07T17:33Z

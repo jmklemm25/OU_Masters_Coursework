@@ -1,0 +1,26 @@
+Package: MATH4753GLab12JMK
+Type: Package
+Title: Likelihood Ratio Hypothesis Testing and Statistical Power Calculations
+Version: 0.1.0
+Authors@R: person(
+    "Jason M.", "Klemm",
+    role = c("aut", "cre"),
+    email = "jmklemm25@gmail.com",
+    comment = NULL
+  )
+Description: This package was made in accordance with MATH-4753G Lab 12 and contains tools for the exploration of likelihood ratio hypothesis testing and statistical power calculations. Specifically, this package contains three functions and two Shiny app extensions. Two of the functions allow for the calculation of statistical power using R and Python, and the other function is an exercise in the use of likelihood ratios for hypothesis testing. The shiny apps are extensions of the calculation of statistical power and the exercise in the use of likelihood ratios for hypothesis testing.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.0.0
+Imports: 
+    bslib,
+    graphics,
+    grDevices,
+    reticulate,
+    shiny,
+    stats
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr

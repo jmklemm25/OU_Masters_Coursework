@@ -1,0 +1,108 @@
+---
+title: "MATH4753GLab12JMK"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MATH4753GLab12JMK}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753GLab12JMK)
+```
+
+# Lab 12 Description
+
+In this lab we explored the use of Fisher's likelihood ratio in hypothesis testing and the calculation of statistical power in the same context.
+
+The first three tasks have us suppose $Y_1, Y_2,\ldots,Y_n$ is a random sample from a Normal distribution with unknown parameter $\mu$ and $\sigma^2 = 1$. We use this information to derive the likelihood function $L(\mu)$ and the likelihood ratio under the hypotheses $H_0: \mu =0$ and $H_1: \mu>0$ in which the result is:
+
+$$\lambda = \frac{L(0)}{L(\bar{y})} =e^{- n(\bar{y})^2/2}$$
+
+We then use this ratio to derive rejection-acceptance rules for two components of the likelihood ratio test statistic, $\lambda$ and $\bar{Y}$. We show that $\Lambda \le \lambda_\alpha$ is equivalent to $\bar{Y} \ge \bar{y}_\alpha$ where $P(\Lambda \le \lambda_\alpha) = \alpha$ and $P(\bar{Y} \ge \bar{y}_\alpha) = \alpha$, as well as that $\lambda_\alpha =e^{- n(\bar{Y})^2/2}$ and $\bar{y}_\alpha = \sqrt{\frac{-2\ln(\lambda_\alpha)}{n}}$. Additionally we show that the theoretical cut-off value for $\bar{Y}$ can be calculated as $\bar{Y}_{\text{cut-off}} = \sqrt{\frac{-2\ln(\lambda_\alpha)}{n}}$.
+
+With this all defined we take theory and apply it empirically through bootstrap and Monte Carlo techniques. We are given a sample $Y$ and tasked with creating empirical distributions for $\ln(\lambda)$ and $\bar{Y}$. We then apply the derived rejection-acceptance rules to these distributions and interpret them in the context of our hypotheses. The main takeaway with this is to see that the theoretically derived rejection-acceptance rules hold well in an empirical context and that depending on which component of the likelihood ratio we focus on the location and direction of the rejection region will change.
+
+All described was made into the `mylambda` function and `mylambda_app` which was a requirement of the first three tasks.
+
+The remainder of the lab focused solely on calculating statistical power. We first start by creating a function, `mypower`, to calculate statistical power from first principles assuming population standard deviation is known. We first derive the quantile for $Z_\beta$ by showing that under $H_0: \mu = 10$, $H_1: \mu = 12$ and $Y_i \sim \mathrm{N}(\mu, \sigma = 2)$ we get $Z_\beta = \sqrt{n} -Z_{\alpha/2}$. To do this we had to use the following definitions:
+
+$$Z_{\alpha/2} + Z_\beta = \frac{\delta\sqrt{n}}{\sigma}$$
+
+$$H_1: \mu = \mu_0 + \delta, \space |\delta|> 0$$
+
+From there we show that the function we made can calculate power in a generalized context. From there we then address the issue that often we don't know the population standard deviation so we cover the use of non-central t-tests in calculating statistical power. The task here was to convert R's `power.t.test` into a Python function and learn how to package functions written in that language.
+
+The last tasks of the lab were to convert `mypower` into an `mypower_app` and package all functions and Shiny apps made.
+
+Below are examples and descriptions of all functions and Shiny apps:
+
+# `mylambda` Example
+
+This function is mainly used as an exercise in the use of Fisher's likelihood ratio in hypothesis testing. As mentioned in the lab description it generates empirical distributions for $\ln(\lambda)$ and $\bar{Y}$ using bootstrap and Monte Carlo techniques. It applies the rejection rules derived theoretically under a set of hypotheses to provide a visual and numerical demonstration of how they apply in an empirical context.
+
+```{r, fig.width=7, fig.width=5}
+# Run Example
+y_sample <- c(4.5052, 5.4089, 4.8848, 5.0478, 6.9697, 4.4436, 3.8956, 5.9755, 4.6879, 6.1052)
+
+res <- mylambda(y = y_sample, iter = 10000, alpha = 0.05)
+
+res$loglamcut
+res$ybarcut
+res$ybarcutest
+```
+
+# `mylambda_app` Example
+
+This is the Shiny app extension of `mylambda` and allows for the interactive adjustment of the `alpha` and `iter` parameters to see changes in real-time.
+
+```{r}
+# Run Example
+# mylambda_app()
+```
+
+Below is a screenshot of the working app:
+
+![](images/Screenshot_2026-08-06_13-20-03.png){width="7in"}
+
+# `mypower` Example
+
+This app functions in calculating statistical power in a general context assuming you know the standard deviation of your population of interest. Simply put the function uses the R dqpr stem functions to calculate statistical power and also the Type II error rate $\beta$ from the given parameters. It also provides a plot of how statistical power changes across a range of $n$ values for the given parameters.
+
+```{r, fig.width=7, fig.height=5}
+# Run Example
+mypower(n = 10, delta = 2, sigma = 2, alpha = 0.05)
+```
+
+# `mypower_app` Example
+
+This is the Shiny app extension of `mypower` and allows for the interactive adjustment of all parameters to see changes in real-time. It also includes plot interactivity in which you can click on the plot and you will output the specific statistical power along the plotted curve.
+
+```{r}
+# Run Example
+# mypower_app()
+```
+
+Below is a screenshot of the working app:
+
+![](images/Screenshot_2026-08-06_15-27-41.png){width="7in"}
+
+# `powerPY` Example
+
+This the Python counterpart to R's `power.t.test` and is applied in the context of calculating statistical power when population standard deviation is unknown. This is done through the use of the non-central t-distribution under a specific set of parameters applied. The output is identical to that of R's `power.t.test` and returns an object of the class `power.htest`.
+
+```{r}
+# Run Example
+powerPY(delta = 0.5, sd = 1.0, power = 0.80, sig.level = 0.05)
+```
+
+# globals.R
+
+This file is included to address `devtools::check()` notes for undefined global variables.
